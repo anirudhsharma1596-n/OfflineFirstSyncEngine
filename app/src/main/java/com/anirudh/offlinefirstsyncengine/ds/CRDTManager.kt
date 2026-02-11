@@ -110,6 +110,15 @@ class CRDTManager(private val siteId: String) {
         return Pair(pos1, pos2)
     }
 
+    fun getCharInfoAtIndex(index: Int): CharInfo? {
+        // The visible document state is offset by 1 because of the `head` marker.
+        val actualIndex = index + 1
+        if (actualIndex >= 0 && actualIndex < documentState.size -1) {
+            return documentState[actualIndex]
+        }
+        return null
+    }
+
     // A unique ID for this client, could be a UUID or an ID from a login server.
     companion object {
         fun generateSiteId(): String = UUID.randomUUID().toString().take(5)
